@@ -185,7 +185,10 @@ export default function Heatmaps() {
                                                 <p style={{ margin: '2px 0' }}><strong>Dept:</strong> {c.department}</p>
                                                 <p style={{ margin: '2px 0' }}><strong>Status:</strong> {c.status}</p>
                                                 {c.image_url && (
-                                                    <img src={`${BASE_URL}/${c.image_url}`} style={{ width: '100%', borderRadius: '4px', marginTop: '8px' }} />
+                                                    <img
+                                                        src={c.image_url.startsWith('http') ? c.image_url : `${BASE_URL.replace(/\/$/, '')}/uploads/${c.image_url.replace(/^[/\\]+/, '').replace(/^tmp[/\\]+/, '').replace(/^uploads[/\\]+/, '')}`}
+                                                        style={{ width: '100%', borderRadius: '4px', marginTop: '8px' }}
+                                                    />
                                                 )}
                                             </div>
                                         </div>

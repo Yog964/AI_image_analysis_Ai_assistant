@@ -1,6 +1,6 @@
 // If you host on Vercel, replace this string with your Vercel URL without the trailing slash
 const IS_PRODUCTION = false; // SET THIS TO TRUE WHEN YOU HAVE YOUR VERCEL URL
-export const BASE_URL = IS_PRODUCTION ? 'https://smart-urban-backend23.vercel.app' : 'http://localhost:8000';
+export const BASE_URL = IS_PRODUCTION ? 'https://smart-urban-backend23.vercel.app' : 'http://10.231.125.202:8000';
 
 export const fetchStats = async () => {
     const res = await fetch(`${BASE_URL}/complaints/`);

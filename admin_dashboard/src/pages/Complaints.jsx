@@ -2,6 +2,32 @@ import React, { useState, useEffect } from 'react';
 import { Filter, Search, ChevronDown, X, MapPin, Calendar, User, Info, FileText, Play, ThumbsUp } from 'lucide-react';
 import { fetchComplaints, updateComplaintStatus, BASE_URL } from '../api';
 
+const getImageUrl = (url) => {
+    if (!url) return 'https://images.unsplash.com/photo-1515162816999-a0c47dc192f7?auto=format&fit=crop&q=80&w=400';
+    if (url.startsWith('http')) return url;
+
+    // Clean up path: remove leading slashes and any /tmp/ prefix
+    let cleanPath = url.replace(/^[/\\]+/, '').replace(/^tmp[/\\]+/, '');
+
+    // Ensure it starts with uploads/ if it's a local file
+    if (!cleanPath.startsWith('uploads/')) {
+        cleanPath = `uploads/${cleanPath}`;
+    }
+
+    return `${BASE_URL.replace(/\/$/, '')}/${cleanPath}`;
+};
+
+const getVoiceUrl = (url) => {
+    if (!url) return '';
+    if (url.startsWith('http')) return url;
+
+    let cleanPath = url.replace(/^[/\\]+/, '').replace(/^tmp[/\\]+/, '');
+    if (!cleanPath.startsWith('uploads/')) {
+        cleanPath = `uploads/${cleanPath}`;
+    }
+    return `${BASE_URL.replace(/\/$/, '')}/${cleanPath}`;
+};
+
 export default function Complaints() {
     const [activeTab, setActiveTab] = useState('pending');
     const [selectedDepartment, setSelectedDepartment] = useState('All Departments');
@@ -119,7 +145,7 @@ export default function Complaints() {
                                 >
                                     <td>
                                         <img
-                                            src={complaint.image_url?.startsWith('http') ? complaint.image_url : `${BASE_URL}/${complaint.image_url}`}
+                                            src={getImageUrl(complaint.image_url)}
                                             className="complaint-thumb"
                                             onError={(e) => e.target.src = 'https://images.unsplash.com/photo-1515162816999-a0c47dc192f7?auto=format&fit=crop&q=80&w=400'}
                                         />
@@ -177,7 +203,7 @@ export default function Complaints() {
                         <div style={{ display: 'grid', gridTemplateColumns: 'minmax(300px, 1fr) 1.5fr', height: '100%' }}>
                             <div style={{ padding: '2rem', borderRight: '1px solid rgba(255, 255, 255, 0.05)' }}>
                                 <img
-                                    src={selectedComplaint.image_url?.startsWith('http') ? selectedComplaint.image_url : `${BASE_URL}/${selectedComplaint.image_url}`}
+                                    src={getImageUrl(selectedComplaint.image_url)}
                                     style={{ width: '100%', borderRadius: '1rem', objectFit: 'cover', marginBottom: '1.5rem', boxShadow: '0 10px 20px rgba(0,0,0,0.3)' }}
                                     onError={(e) => e.target.src = 'https://images.unsplash.com/photo-1515162816999-a0c47dc192f7?auto=format&fit=crop&q=80&w=400'}
                                 />
@@ -188,7 +214,7 @@ export default function Complaints() {
                                             <span style={{ fontWeight: '600' }}>Voice Recording</span>
                                         </div>
                                         <audio controls style={{ width: '100%', height: '35px' }}>
-                                            <source src={`${BASE_URL}/${selectedComplaint.voice_url}`} type="audio/mpeg" />
+                                            <source src={getVoiceUrl(selectedComplaint.voice_url)} type="audio/mpeg" />
                                         </audio>
                                     </div>
                                 )}
